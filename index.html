@@ -22,6 +22,7 @@
 <header class="barra">
   <a class="marca" href="#inicio" aria-label="Diego Robles, inicio"><span class="sello" aria-hidden="true">DR</span> Diego Robles</a>
   <nav aria-label="Principal">
+    <a href="#especialidad">Especialidad</a>
     <a href="#proyectos">Proyectos</a>
     <a href="#servicios">Servicios</a>
     <a href="#proceso">Cómo trabajo</a>
@@ -36,7 +37,7 @@
     <p class="antetitulo aparece">Software a la medida · Tlaxcala y todo México</p>
     <h1 class="aparece">Hago que tu negocio <em>trabaje solo</em> mientras tú atiendes lo importante.</h1>
     <div class="portada-pie">
-      <p class="bajada aparece">Páginas web con panel, bots de WhatsApp, bases de datos y Excel automatizado. Cada sistema se diseña alrededor de cómo trabajas tú, no al revés.</p>
+      <p class="bajada aparece">Me especializo en <strong>inteligencia artificial, diseño y seguridad</strong>. Hago páginas web con panel, bots de WhatsApp, bases de datos y automatización, cada una diseñada alrededor de cómo trabajas tú.</p>
       <div class="acciones aparece">
         <a class="boton" href="#proyectos">Ver proyectos</a>
         <a class="boton fantasma" href="https://wa.me/522285137685?text=Hola%20Diego%2C%20vi%20tu%20cat%C3%A1logo" rel="noopener noreferrer" target="_blank">Cotizar por WhatsApp</a>
@@ -50,158 +51,123 @@
     </div>
   </section>
 
-  <!-- DESTACADO -->
-  <section class="destacado" id="proyectos" aria-labelledby="t-destacado">
+  <!-- ESPECIALIDAD -->
+  <section class="especialidad" id="especialidad" aria-labelledby="t-esp">
     <div class="encabezado-seccion">
       <span class="num">01</span>
-      <h2 id="t-destacado">Proyecto destacado</h2>
+      <h2 id="t-esp">En qué me especializo</h2>
     </div>
-    <article class="caso">
-      <div class="caso-texto">
-        <p class="etiqueta">Proyecto real · Página web a la medida</p>
-        <h3>Frappé Landia</h3>
-        <p class="gancho">El menú de una frappería en el celular de sus clientes, administrado por el propio negocio.</p>
-        <p>Menú en línea con diseño de mercado retro: secciones que se deslizan con el dedo, precios, fotos y botón directo a WhatsApp e Instagram.</p>
-        <p>Detrás hay un panel con <strong>distintos tipos de usuario</strong>:</p>
-        <ul class="roles">
-          <li><b>Dueño</b> agrega, edita y borra productos, cambia precios, sube fotos y crea cuentas.</li>
-          <li><b>Empleado</b> solo marca lo que se agotó.</li>
-          <li><b>Cliente</b> solo ve el menú.</li>
-        </ul>
-        <ul class="chips">
-          <li>Doble factor</li><li>Bitácora de cambios</li><li>Respaldo diario cifrado</li><li>HTTPS</li><li>Accesible (WCAG 2.2)</li><li>Python + PostgreSQL</li>
-        </ul>
-        <a class="boton" href="https://frappe-landia.onrender.com" rel="noopener noreferrer" target="_blank">Ver el menú en vivo <span class="pista">vista de cliente</span></a>
-        <p class="nota">El enlace muestra únicamente lo que ve el cliente. El panel es privado. <strong>La hago a la medida de tu negocio</strong>: tu menú o catálogo, tus colores y los usuarios que necesites.</p>
-      </div>
-      <div class="caso-visual" aria-hidden="true">
-        <div class="cel">
-          <div class="cel-toldo"></div>
-          <div class="cel-tabs"><b>Frappés</b><span>Smoothies</span><span>Crepas</span><span>Postres</span></div>
-          <div class="cel-tarj"><div><b>Clásicos</b><span>$80</span></div><i></i><i></i></div>
-          <div class="cel-tarj"><div><b>Sabores</b><span>$90</span></div><i></i><i></i></div>
-          <div class="cel-tarj"><div><b>Gourmet</b><span>$100</span></div><i></i><i></i></div>
-          <p class="cel-desliza">← desliza →</p>
-        </div>
-        <div class="globo g1">Dueño</div>
-        <div class="globo g2">Empleado</div>
-        <div class="globo g3">Cliente</div>
-      </div>
-    </article>
+    <div class="tres">
+      <article class="aparece"><span class="icono i-ia" aria-hidden="true"></span><h3>Inteligencia artificial</h3><p>Bots y herramientas que entienden texto y voz, clasifican, redactan y deciden por ti: desde atender clientes hasta encontrar oportunidades de trabajo.</p></article>
+      <article class="aparece"><span class="icono i-dis" aria-hidden="true"></span><h3>Diseño</h3><p>Páginas y apps con personalidad propia, pensadas primero para el celular, fáciles de usar y accesibles para todos.</p></article>
+      <article class="aparece"><span class="icono i-seg" aria-hidden="true"></span><h3>Seguridad</h3><p>HTTPS, contraseñas cifradas, doble factor, permisos por tipo de usuario, respaldos automáticos y pruebas contra ataques en todo lo que entrego.</p></article>
+    </div>
   </section>
 
   <!-- PROYECTOS -->
-  <section class="trabajos" aria-labelledby="t-trabajos">
+  <section class="trabajos" id="proyectos" aria-labelledby="t-trabajos">
     <div class="encabezado-seccion">
       <span class="num">02</span>
-      <h2 id="t-trabajos">Más proyectos</h2>
+      <h2 id="t-trabajos">Proyectos</h2>
     </div>
+    <div class="filtros" role="group" aria-label="Filtrar proyectos por área" hidden>
+      <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-filtro="ia" aria-pressed="false">Inteligencia artificial</button>
+      <button type="button" data-filtro="web" aria-pressed="false">Web y diseño</button>
+      <button type="button" data-filtro="seg" aria-pressed="false">Seguridad</button>
+      <button type="button" data-filtro="bd" aria-pressed="false">Bases de datos</button>
+      <button type="button" data-filtro="auto" aria-pressed="false">Automatización</button>
+      <button type="button" data-filtro="elec" aria-pressed="false">Electrónica</button>
+    </div>
+    <p class="conteo oculto" aria-live="polite" id="conteo"></p>
     <div class="rejilla">
-
-      <article class="tarjeta aparece">
+      <article class="tarjeta aparece" data-areas="web seg bd">
+        <div class="visual v-menu" aria-hidden="true"><div class="m-toldo"></div><div class="m-tabs"><b>Frappés</b><span>Smoothies</span><span>Crepas</span><span>Postres</span></div><div class="m-tarj"><b>Clásicos</b><span>$80</span></div><div class="m-tarj"><b>Sabores</b><span>$90</span></div><p class="m-roles"><span>Dueño</span><span>Empleado</span><span>Cliente</span></p></div>
+        <ul class="areas" aria-label="Áreas"><li class="area-web">Web y diseño</li><li class="area-seg">Seguridad</li><li class="area-bd">Bases de datos</li></ul>
+        <h3>Frappé Landia · menú web con panel</h3>
+        <p class="gancho">El menú de una frappería en el celular de sus clientes, administrado por el propio negocio.</p>
+        <p>Menú en línea con diseño de mercado retro, secciones que se deslizan y botón directo a WhatsApp. Detrás hay un panel con <strong>distintos tipos de usuario</strong>: el dueño edita productos, precios y fotos; el empleado marca lo agotado; el cliente solo ve el menú.</p>
+        <p class="nota">El enlace muestra solo lo que ve el cliente; el panel es privado. La hago a la medida de tu negocio.</p>
+        <ul class="chips"><li>Doble factor</li><li>Respaldo cifrado</li><li>Bitácora</li><li>Python + PostgreSQL</li></ul>
+        <a class="enlace" href="https://frappe-landia.onrender.com" rel="noopener noreferrer" target="_blank">Ver en vivo (vista de cliente)</a>
+      </article>
+      <article class="tarjeta aparece" data-areas="ia auto">
         <div class="visual v-term" aria-hidden="true"><pre><span class="c1">$</span> buscachamba turno
 <span class="c2">🔎</span> Buscando en 5 sitios…
 <span class="c3">✓</span> 40 revisadas con IA
 <span class="c3">✓</span> 3 estafas descartadas
 <span class="c2">★ 9/10</span> Bot para clínica
   propuesta → Telegram</pre></div>
-        <p class="etiqueta">Producto propio · IA</p>
+        <ul class="areas" aria-label="Áreas"><li class="area-ia">Inteligencia artificial</li><li class="area-auto">Automatización</li></ul>
         <h3>BuscaChamba</h3>
         <p class="gancho">Un bot que sale a buscar clientes por ti, día y noche.</p>
         <p>Revisa varias páginas, descarta estafas, califica cada oportunidad con inteligencia artificial, redacta la propuesta y avisa al celular. Con panel de gráficas.</p>
         <ul class="chips"><li>IA local</li><li>Telegram</li><li>Python</li><li>Panel</li></ul>
         <a class="enlace" href="https://github.com/diegoroblesdelafuente-max/buscachamba" rel="noopener noreferrer" target="_blank">Ver en GitHub</a>
       </article>
-
-      <article class="tarjeta aparece">
-        <div class="visual v-wa" aria-hidden="true">
-          <p class="in">Hola Ana, te recordamos tu cita <b>mañana a las 10:00</b>.</p>
-          <p class="in botones"><span>Confirmo</span><span>Cancelar</span></p>
-          <p class="out">Confirmo</p>
-          <p class="in">¡Listo! Te esperamos.</p>
-        </div>
-        <p class="etiqueta">Bot + base de datos</p>
+      <article class="tarjeta aparece" data-areas="ia elec">
+        <div class="visual v-voz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <ul class="areas" aria-label="Áreas"><li class="area-ia">Inteligencia artificial</li><li class="area-elec">Electrónica</li></ul>
+        <h3>Animatrónico que conversa con IA</h3>
+        <p class="gancho">Inteligencia artificial que escucha, habla y se mueve.</p>
+        <p>Escucha por micrófono, piensa su respuesta con un modelo de lenguaje y contesta con voz mientras mueve un servomotor.</p>
+        <ul class="chips"><li>Python</li><li>Voz</li><li>LLM</li><li>Servo</li></ul>
+        <a class="enlace" href="https://github.com/diegoroblesdelafuente-max/animatronico-ia" rel="noopener noreferrer" target="_blank">Ver en GitHub</a>
+      </article>
+      <article class="tarjeta aparece" data-areas="auto bd">
+        <div class="visual v-wa" aria-hidden="true"><p class="in">Hola Ana, te recordamos tu cita <b>mañana a las 10:00</b>.</p><p class="in botones"><span>Confirmo</span><span>Cancelar</span></p><p class="out">Confirmo</p><p class="in">¡Listo! Te esperamos.</p></div>
+        <ul class="areas" aria-label="Áreas"><li class="area-auto">Automatización</li><li class="area-bd">Bases de datos</li></ul>
         <h3>Recordatorios de citas por WhatsApp</h3>
         <p class="gancho">Menos citas perdidas, sin mover un dedo.</p>
-        <p>Cada cliente recibe su recordatorio, confirma o cancela con un botón y la cita se actualiza sola.</p>
+        <p>Cada cliente recibe su recordatorio, confirma o cancela con un botón y la cita se actualiza sola en la base de datos.</p>
         <ul class="chips"><li>WhatsApp API</li><li>Flask</li><li>MySQL</li></ul>
         <a class="enlace" href="https://github.com/diegoroblesdelafuente-max/whatsapp-citas-mysql" rel="noopener noreferrer" target="_blank">Ver en GitHub</a>
       </article>
-
-      <article class="tarjeta aparece">
-        <div class="visual v-xl" aria-hidden="true">
-          <span class="h"></span><span class="h">Folio</span><span class="h">Nombre</span><span class="h">Estado</span>
-          <span class="h">1</span><span>0041</span><span>García L.</span><span class="ok">Activo</span>
-          <span class="h">2</span><span>0042</span><span>Pérez M.</span><span class="rev">Revisión</span>
-          <span class="h">3</span><span>0043</span><span>Ruiz A.</span><span class="ok">Activo</span>
-          <span class="h">4</span><span>0044</span><span>López J.</span><span>Cerrado</span>
-          <b class="boton-xl">Guardar cambios</b>
-        </div>
-        <p class="etiqueta">Excel automatizado</p>
-        <h3>Sistema de expedientes</h3>
+      <article class="tarjeta aparece" data-areas="elec">
+        <div class="visual v-termo" aria-hidden="true"><div class="termo"><i></i></div><b class="grados">37°C</b><span class="chip-fpga">FPGA</span></div>
+        <ul class="areas" aria-label="Áreas"><li class="area-elec">Electrónica</li></ul>
+        <h3>Control de temperatura con FPGA</h3>
+        <p class="gancho">Control automático que no se cansa ni se equivoca.</p>
+        <p>Lee un sensor de temperatura y controla la salida con lógica digital programada directamente en el hardware de una FPGA. Ideal para procesos que no pueden fallar.</p>
+        <ul class="chips"><li>FPGA</li><li>Diseño digital</li><li>Sensores</li><li>Control</li></ul>
+        <a class="enlace" href="https://github.com/diegoroblesdelafuente-max/control-temperatura-fpga" rel="noopener noreferrer" target="_blank">Ver en GitHub</a>
+      </article>
+      <article class="tarjeta aparece" data-areas="auto">
+        <div class="visual v-xl" aria-hidden="true"><span class="h"></span><span class="h">Folio</span><span class="h">Nombre</span><span class="h">Estado</span><span class="h">1</span><span>0041</span><span>García L.</span><span class="ok">Activo</span><span class="h">2</span><span>0042</span><span>Pérez M.</span><span class="rev">Revisión</span><span class="h">3</span><span>0043</span><span>Ruiz A.</span><span class="ok">Activo</span><span class="h">4</span><span>0044</span><span>López J.</span><span>Cerrado</span><b class="boton-xl">Guardar cambios</b></div>
+        <ul class="areas" aria-label="Áreas"><li class="area-auto">Automatización</li></ul>
+        <h3>Sistema de expedientes en Excel</h3>
         <p class="gancho">Tu Excel de siempre, con botones que hacen el trabajo.</p>
         <p>Captura, consulta y actualiza expedientes con botones, listas y protección de datos. Hecho para una institución.</p>
         <ul class="chips"><li>Excel</li><li>VBA</li><li>Validaciones</li></ul>
         <a class="enlace" href="https://github.com/diegoroblesdelafuente-max/sistema-expedientes-excel-vba" rel="noopener noreferrer" target="_blank">Ver en GitHub</a>
       </article>
-
-      <article class="tarjeta aparece">
-        <div class="visual v-bus" aria-hidden="true">
-          <i></i><i></i><i class="p"></i><i></i><i class="x"></i><i></i><i class="p"></i><i></i><i></i><i class="x"></i>
-          <i></i><i class="x"></i><i class="p"></i><i></i><i></i><i></i><i class="p"></i><i class="x"></i><i></i><i></i>
-          <i class="x"></i><i></i><i class="p"></i><i></i><i></i><i></i><i class="p"></i><i></i><i class="x"></i><i></i>
-        </div>
-        <p class="etiqueta">Base de datos</p>
+      <article class="tarjeta aparece" data-areas="bd">
+        <div class="visual v-bus" aria-hidden="true"><i></i><i></i><i class="p"></i><i></i><i class="x"></i><i></i><i class="p"></i><i></i><i></i><i class="x"></i><i></i><i class="x"></i><i class="p"></i><i></i><i></i><i></i><i class="p"></i><i class="x"></i><i></i><i></i><i class="x"></i><i></i><i class="p"></i><i></i><i></i><i></i><i class="p"></i><i></i><i class="x"></i><i></i></div>
+        <ul class="areas" aria-label="Áreas"><li class="area-bd">Bases de datos</li></ul>
         <h3>Venta de boletos de autobús</h3>
         <p class="gancho">Información en orden: nunca se vende el mismo lugar dos veces.</p>
         <p>Rutas, viajes, asientos, pasajeros y ventas con sus relaciones y consultas.</p>
         <ul class="chips"><li>MySQL</li><li>Modelo E-R</li><li>SQL</li></ul>
         <a class="enlace" href="https://github.com/diegoroblesdelafuente-max/bd-boletos-autobus" rel="noopener noreferrer" target="_blank">Ver en GitHub</a>
       </article>
-
-      <article class="tarjeta aparece">
-        <div class="visual v-app" aria-hidden="true">
-          <div class="vbar"><i></i><i></i><i></i><span>Mi negocio</span></div>
-          <div class="vcuerpo">
-            <div class="vmenu"><b>Inicio</b><span>Clientes</span><span>Ventas</span><span>Avisos</span></div>
-            <div class="vbarras"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-        </div>
-        <p class="etiqueta">Software para negocios</p>
+      <article class="tarjeta aparece" data-areas="soft bd">
+        <div class="visual v-app" aria-hidden="true"><div class="vbar"><i></i><i></i><i></i><span>Mi negocio</span></div><div class="vcuerpo"><div class="vmenu"><b>Inicio</b><span>Clientes</span><span>Ventas</span><span>Avisos</span></div><div class="vbarras"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+        <ul class="areas" aria-label="Áreas"><li class="area-soft">Software a la medida</li><li class="area-bd">Bases de datos</li></ul>
         <h3>App de escritorio para negocios</h3>
         <p class="gancho">Tu propio sistema, sin pagar uno hecho desde cero.</p>
         <p>Clientes, ventas y avisos por WhatsApp en una sola ventana, lista para adaptarse a cada negocio.</p>
         <ul class="chips"><li>Qt</li><li>WhatsApp</li><li>Base de datos</li></ul>
         <span class="enlace privado">Código privado · demo a solicitud</span>
       </article>
-
-      <article class="tarjeta aparece">
-        <div class="visual v-renta" aria-hidden="true">
-          <p><b>Sedán</b><span class="ok">Disponible</span></p>
-          <p><b>SUV</b><span class="no">Rentado</span></p>
-          <p><b>Pick-up</b><span class="ok">Disponible</span></p>
-          <p><b>Van</b><span class="rev">Reservado</span></p>
-        </div>
-        <p class="etiqueta">Plataforma de rentas</p>
+      <article class="tarjeta aparece" data-areas="web bd">
+        <div class="visual v-renta" aria-hidden="true"><p><b>Sedán</b><span class="ok">Disponible</span></p><p><b>SUV</b><span class="no">Rentado</span></p><p><b>Pick-up</b><span class="ok">Disponible</span></p><p><b>Van</b><span class="rev">Reservado</span></p></div>
+        <ul class="areas" aria-label="Áreas"><li class="area-web">Web y diseño</li><li class="area-bd">Bases de datos</li></ul>
         <h3>RutaFácil</h3>
         <p class="gancho">Rentas y reservas sin libreta ni mensajes perdidos.</p>
-        <p>Catálogo de vehículos, disponibilidad, reservas y control de cada renta.</p>
+        <p>Plataforma con catálogo de vehículos, disponibilidad, reservas y control de cada renta.</p>
         <ul class="chips"><li>Web</li><li>Base de datos</li><li>Reservas</li></ul>
         <span class="enlace privado">Código privado · demo a solicitud</span>
       </article>
-
-      <article class="tarjeta aparece ancha">
-        <div class="visual v-voz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div>
-          <p class="etiqueta">IA + electrónica</p>
-          <h3>Animatrónico que conversa con IA</h3>
-          <p class="gancho">Inteligencia artificial que escucha, habla y se mueve.</p>
-          <p>Escucha por micrófono, piensa su respuesta con un modelo de lenguaje y contesta con voz mientras mueve un servomotor. Software, IA y hardware en un mismo proyecto.</p>
-          <ul class="chips"><li>Python</li><li>Voz</li><li>LLM</li><li>Servo</li></ul>
-          <a class="enlace" href="https://github.com/diegoroblesdelafuente-max/animatronico-ia" rel="noopener noreferrer" target="_blank">Ver en GitHub</a>
-        </div>
-      </article>
-
     </div>
   </section>
 
