@@ -132,6 +132,16 @@ main>section{max-width:var(--max);margin:0 auto;padding:clamp(64px,10vw,120px) v
 .pasos b{display:block;font:700 21px Fraunces,serif;margin-bottom:6px}
 .pasos span{color:var(--gris);font-size:15.5px}
 
+/* precio preferencial */
+.aviso{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,48px);align-items:center;background:var(--marca);border:2px solid var(--tinta);border-radius:calc(var(--r) * 1.4);padding:clamp(26px,4vw,52px);box-shadow:10px 10px 0 var(--tinta)}
+.sello-aviso{display:grid;place-items:center;text-align:center;width:150px;height:150px;border-radius:50%;background:var(--tinta);color:var(--marca);font:900 20px/1.1 Fraunces,serif;transform:rotate(-8deg);border:3px dashed var(--marca);outline:6px solid var(--tinta)}
+.aviso h2{font-size:clamp(30px,4.2vw,50px);margin-bottom:14px}
+.aviso h2 em{color:var(--azul2)}
+.aviso p{font-size:18px;max-width:62ch}
+.compromisos{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.compromisos li{font-weight:700;font-size:15px;background:#fffdf8;border:1.5px solid var(--tinta);border-radius:999px;padding:6px 14px}
+.compromisos li::before{content:"✓ ";color:var(--verde)}
+
 /* contacto */
 main>section.contacto{max-width:none;margin-top:clamp(64px,10vw,120px);background:var(--tinta);color:var(--papel);padding:clamp(64px,10vw,120px) var(--pad);text-align:center}
 .contacto h2{font-size:clamp(40px,7vw,88px);font-weight:900;margin-bottom:16px}
@@ -201,6 +211,8 @@ main>section.contacto{max-width:none;margin-top:clamp(64px,10vw,120px);backgroun
 @media (max-width:1100px){.rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:960px){
   .tres{grid-template-columns:1fr}
+  .aviso{grid-template-columns:1fr}
+  .sello-aviso{width:132px;height:132px;font-size:16px}
   .portada-pie{grid-template-columns:1fr}
   .acciones{justify-content:flex-start}
   .lista-servicios{grid-template-columns:1fr 1fr}
