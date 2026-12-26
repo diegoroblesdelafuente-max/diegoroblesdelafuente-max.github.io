@@ -30,34 +30,6 @@ function el(tag, props = {}, ...hijos) {
   for (const h of hijos) if (h != null) n.append(h);
   return n;
 }
-const SVG = "http://www.w3.org/2000/svg";
-function svg(tag, attrs = {}) {
-  const n = document.createElementNS(SVG, tag);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-  return n;
-}
-
-function dibujo(tipo) {
-  const s = svg("svg", { viewBox: "0 0 240 80", "aria-hidden": "true", focusable: "false" });
-  s.append(svg("line", { x1: 6, y1: 72, x2: 234, y2: 72, class: "piso" }));
-  if (tipo === "Camioneta") {
-    s.append(
-      svg("path", { class: "cuerpo", d: "M22 58V44q0-6 6-6h62l18-18h46q6 0 9 5l13 21h36q6 0 6 6v6q0 4-4 4H26q-4 0-4-4z" }),
-      svg("path", { class: "vidrio", d: "M114 26h36l12 18h-62z" }),
-      svg("rect", { class: "vidrio", x: 30, y: 44, width: 64, height: 4, rx: 2 }),
-    );
-  } else {
-    s.append(
-      svg("path", { class: "cuerpo", d: "M24 58v-9q0-6 6-7l26-4 24-16q5-3 11-3h52q6 0 10 4l20 19 33 5q8 1 8 9v2q0 4-4 4H28q-4 0-4-4z" }),
-      svg("path", { class: "vidrio", d: "M86 38l18-14q3-2 7-2h22v16zM141 22h11q4 0 7 3l14 13h-32z" }),
-    );
-  }
-  for (const x of [70, 180]) {
-    s.append(svg("circle", { class: "rueda", cx: x, cy: 60, r: 13 }), svg("circle", { class: "rin", cx: x, cy: 60, r: 5 }));
-  }
-  return s;
-}
-
 /* ---------- avisos y consola ---------- */
 let temporizador;
 function avisar(tipo, titulo, texto) {
@@ -86,7 +58,7 @@ function operar(llamada, f, exito) {
     return r;
   } catch (e) {
     imprimir("Error: " + e.message, "error");
-    avisar("error", "El sistema lo detuvo", e.message);
+    avisar("error", "No se pudo", e.message);
     return undefined;
   }
 }
@@ -122,16 +94,12 @@ function render() {
   // flota
   $("#lista-flota").replaceChildren(...vehiculos.map((v) => {
     const libre = v.isDisponible();
-    const datos = el("p", { class: "datos" },
-      el("span", { text: dinero(v.getTarifaBase()) + " por día" }),
-      v instanceof Camioneta ? el("span", { text: "Carga " + v.getCapacidadKg().toLocaleString("es-MX") + " kg" }) : null);
+    const detalle = v.getTipo() + (v instanceof Camioneta ? " · carga " + v.getCapacidadKg().toLocaleString("es-MX") + " kg" : "");
     return el("li", { class: "vehiculo" + (libre ? "" : " rentado") },
-      el("span", { class: "estado " + (libre ? "ok" : "no"), text: libre ? "Disponible" : "Rentado" }),
-      dibujo(v.getTipo()),
-      el("span", { class: "tipo-chip", text: v.getTipo() }),
-      el("h3", { text: v.getMarca() }),
       el("span", { class: "placa", text: v.getPlaca() }),
-      datos);
+      el("div", { class: "cuerpo-v" }, el("h3", { text: v.getMarca() }), el("span", { class: "datos", text: detalle })),
+      el("span", { class: "precio", text: dinero(v.getTarifaBase()) + " / día" }),
+      el("span", { class: "estado " + (libre ? "ok" : "no"), text: libre ? "Disponible" : "Rentado" }));
   }));
 
   // selects de la renta (se conservan las elecciones)
@@ -156,7 +124,7 @@ function render() {
       el("td", { class: "total", text: dinero(r.getTotal()) }),
       el("td", {}, el("span", { class: "pastilla " + (r.isActiva() ? "activa" : "devuelta"), text: r.isActiva() ? "Activa" : "Devuelta" })),
       el("td", {}, r.isActiva()
-        ? el("button", { class: "boton fantasma chico", type: "button", text: "Devolver",
+        ? el("button", { class: "boton secundario chico", type: "button", text: "Devolver",
             "aria-label": `Devolver ${r.getVehiculo().getMarca()} de la renta ${r.getFolio()}`,
             onclick: () => devolver(r) })
         : null));
@@ -170,12 +138,11 @@ function render() {
     const lic = c.getLicencia();
     const n = c.getRentas().length;
     return el("li", { class: "cliente" },
-      el("span", { class: "inicial", "aria-hidden": "true", text: c.getNombre().trim().charAt(0).toUpperCase() }),
       el("h3", { text: c.getNombre() }),
       el("span", { class: "correo", text: c.getCorreo() }),
       el("span", { class: "lic" },
-        document.createTextNode(`Licencia ${lic.getNumero()}`),
-        el("span", { class: "pastilla " + (vigente ? "activa" : "devuelta"), text: vigente ? `Vigente hasta ${lic.getAnioVencimiento()}` : `Vencida (${lic.getAnioVencimiento()})` })),
+        el("span", { text: lic.getNumero() }),
+        el("span", { class: "pastilla " + (vigente ? "activa" : "devuelta"), text: vigente ? `Vigente ${lic.getAnioVencimiento()}` : `Vencida ${lic.getAnioVencimiento()}` })),
       el("p", { class: "gasto" },
         document.createTextNode(`${n} ${n === 1 ? "renta" : "rentas"} · Total gastado: `),
         el("b", { text: dinero(c.totalGastado()) })));
@@ -259,7 +226,7 @@ function conectar() {
   fv.addEventListener("change", () => {
     const esCamioneta = fv.tipo.value === "Camioneta";
     capacidad.hidden = !esCamioneta;
-    fv.tarifa.placeholder = esCamioneta ? "900" : "450 si lo dejas vacío (auto)";
+    fv.tarifa.placeholder = esCamioneta ? "900" : "450 si lo dejas vacío";
   });
   fv.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -326,7 +293,7 @@ function conectar() {
     imprimir("$ java renta.app.Main", "sistema");
     agencia = ejecutarMain((linea, clase) => imprimir(linea, clase || ""));
     render();
-    avisar("ok", "Corrida completa", "Misma salida que el programa en Java. Revisa la consola.");
+    avisar("ok", "Corrida completa", "La consola muestra la misma salida que el programa en Java.");
     $("#consola").scrollIntoView({ block: "start" });
   });
 
@@ -334,7 +301,7 @@ function conectar() {
     agencia = datosIniciales();
     $("#salida").replaceChildren();
     render();
-    avisar("ok", "Demo reiniciada", "Flota y clientes como al inicio.");
+    avisar("ok", "Listo", "La flota y los clientes volvieron al inicio.");
   });
 
   $("#b-limpiar").addEventListener("click", () => $("#salida").replaceChildren());

@@ -6,9 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>RutaFácil · Demo de renta de vehículos · Diego Robles</title>
-<meta name="description" content="Demo interactiva de RutaFácil, sistema de renta de vehículos: flota, cotizador, clientes, rentas y devoluciones.">
+<meta name="description" content="Demo de RutaFácil, sistema de renta de vehículos: flota, cotizador, clientes, rentas y devoluciones.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../fuentes/instrument-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilos.css">
 <script type="module" src="app.js"></script>
 </head>
@@ -19,6 +19,7 @@
   <a class="marca" href="./"><span class="sello" aria-hidden="true">RF</span>RutaFácil</a>
   <nav aria-label="Secciones">
     <a href="#flota">Flota</a>
+    <a href="#cotizar">Cotizar</a>
     <a href="#rentar">Rentar</a>
     <a href="#rentas">Rentas</a>
     <a href="#clientes">Clientes</a>
@@ -30,14 +31,12 @@
 <main id="principal">
 
   <section class="portada" aria-labelledby="t-portada">
-    <p class="antetitulo">Demo interactiva · Renta de vehículos</p>
-    <h1 id="t-portada">Rentas y devoluciones <em>sin libreta</em>.</h1>
-    <div class="portada-pie">
-      <p class="bajada">Agrega vehículos, registra clientes, cotiza por días y renta. El sistema aparta el vehículo, calcula el total y no te deja rentar algo ocupado o a alguien con la licencia vencida.</p>
-      <div class="acciones">
-        <button class="boton" type="button" id="b-main">Ver una corrida completa</button>
-        <button class="boton fantasma" type="button" id="b-reiniciar">Reiniciar demo</button>
-      </div>
+    <p class="antetitulo">Demo · Renta de vehículos</p>
+    <h1 id="t-portada">Rentas y devoluciones sin libreta.</h1>
+    <p class="bajada">Registra autos y clientes, cotiza por días y renta. El sistema aparta el vehículo, calcula el total y no deja rentar algo ocupado ni a alguien con la licencia vencida.</p>
+    <div class="acciones">
+      <button class="boton" type="button" id="b-main">Ver la corrida del programa</button>
+      <button class="boton secundario" type="button" id="b-reiniciar">Empezar de cero</button>
     </div>
     <dl class="resumen" aria-live="polite">
       <div><dt>Vehículos</dt><dd id="s-vehiculos">0</dd></div>
@@ -50,108 +49,108 @@
 
   <div class="aviso" role="status" aria-live="polite" id="aviso" hidden></div>
 
-  <!-- FLOTA -->
-  <section id="flota" aria-labelledby="t-flota">
-    <div class="encabezado-seccion"><span class="num">01</span><h2 id="t-flota">Flota</h2><p class="lado" id="conteo-tipos"></p></div>
-    <ul class="flota" id="lista-flota"></ul>
-
-    <details class="plegable">
-      <summary>Agregar un vehículo</summary>
-      <form id="f-vehiculo" class="formulario" novalidate>
-        <fieldset class="tipo">
-          <legend>Tipo</legend>
-          <label><input type="radio" name="tipo" value="Auto" checked> Auto</label>
-          <label><input type="radio" name="tipo" value="Camioneta"> Camioneta</label>
-        </fieldset>
-        <label>Placa <input name="placa" maxlength="12" autocomplete="off" placeholder="JKL-012"></label>
-        <label>Marca y modelo <input name="marca" maxlength="40" autocomplete="off" placeholder="Kia Rio"></label>
-        <label>Tarifa por día <input name="tarifa" type="number" inputmode="decimal" min="1" step="1" placeholder="450 si lo dejas vacío (auto)"></label>
-        <label class="solo-camioneta" hidden>Capacidad de carga (kg) <input name="capacidad" type="number" inputmode="numeric" min="1" step="1" placeholder="800"></label>
-        <button class="boton" type="submit">Agregar a la flota</button>
-      </form>
-    </details>
+  <section class="bloque" id="flota" aria-labelledby="t-flota">
+    <header class="etiqueta"><span class="num">01</span><h2 id="t-flota">Flota</h2><p id="conteo-tipos"></p></header>
+    <div class="contenido">
+      <ul class="filas" id="lista-flota"></ul>
+      <details class="plegable">
+        <summary>Agregar un vehículo</summary>
+        <form id="f-vehiculo" class="formulario" novalidate>
+          <fieldset class="tipo">
+            <legend>Tipo</legend>
+            <label><input type="radio" name="tipo" value="Auto" checked> Auto</label>
+            <label><input type="radio" name="tipo" value="Camioneta"> Camioneta</label>
+          </fieldset>
+          <label>Placa <input name="placa" maxlength="12" autocomplete="off" placeholder="JKL-012"></label>
+          <label>Marca y modelo <input name="marca" maxlength="40" autocomplete="off" placeholder="Kia Rio"></label>
+          <label>Tarifa por día <input name="tarifa" type="number" inputmode="decimal" min="1" step="1" placeholder="450 si lo dejas vacío"></label>
+          <label class="solo-camioneta" hidden>Carga en kg <input name="capacidad" type="number" inputmode="numeric" min="1" step="1" placeholder="800"></label>
+          <button class="boton" type="submit">Agregar</button>
+        </form>
+      </details>
+    </div>
   </section>
 
-  <!-- COTIZADOR -->
-  <section id="cotizar" aria-labelledby="t-cotizar">
-    <div class="encabezado-seccion"><span class="num">02</span><h2 id="t-cotizar">Cotizador</h2></div>
-    <div class="cotizador">
+  <section class="bloque" id="cotizar" aria-labelledby="t-cotizar">
+    <header class="etiqueta"><span class="num">02</span><h2 id="t-cotizar">Cotizar</h2><p id="c-reglas">Autos: 10 % menos desde 7 días. Camionetas: $200 de seguro por renta.</p></header>
+    <div class="contenido">
       <label class="dias">
-        <span>¿Cuántos días?</span>
+        <span>Días</span>
         <input type="range" id="c-dias" min="1" max="14" value="7" aria-describedby="c-reglas">
         <output id="c-dias-txt" for="c-dias">7 días</output>
       </label>
-      <p id="c-reglas" class="reglas">Autos: 10 % de descuento desde 7 días. Camionetas: seguro de carga de $200 por renta.</p>
-      <ul class="cotizacion" id="lista-cotizacion"></ul>
+      <ul class="filas cotizacion" id="lista-cotizacion"></ul>
     </div>
   </section>
 
-  <!-- RENTAR -->
-  <section id="rentar" aria-labelledby="t-rentar">
-    <div class="encabezado-seccion"><span class="num">03</span><h2 id="t-rentar">Nueva renta</h2></div>
-    <form id="f-renta" class="formulario renta" novalidate>
-      <label>Cliente <select name="correo" id="r-cliente"></select></label>
-      <label>Vehículo <select name="placa" id="r-vehiculo"></select></label>
-      <label>Días <input name="dias" type="number" inputmode="numeric" min="1" max="60" value="3"></label>
-      <p class="total-previo" id="r-previo" aria-live="polite"></p>
-      <button class="boton" type="submit">Rentar</button>
-    </form>
-    <p class="nota">Prueba a rentar un vehículo ocupado, o con Luis, que tiene la licencia vencida: el sistema lo detiene.</p>
-  </section>
-
-  <!-- RENTAS -->
-  <section id="rentas" aria-labelledby="t-rentas">
-    <div class="encabezado-seccion"><span class="num">04</span><h2 id="t-rentas">Rentas</h2></div>
-    <div class="tabla-envoltura">
-      <table class="tabla">
-        <caption class="oculto">Historial de rentas</caption>
-        <thead><tr><th scope="col">Folio</th><th scope="col">Cliente</th><th scope="col">Vehículo</th><th scope="col">Días</th><th scope="col">Total</th><th scope="col">Estado</th><th scope="col"><span class="oculto">Acción</span></th></tr></thead>
-        <tbody id="lista-rentas"></tbody>
-      </table>
-    </div>
-    <p class="vacio" id="rentas-vacio">Todavía no hay rentas. Crea una arriba.</p>
-  </section>
-
-  <!-- CLIENTES -->
-  <section id="clientes" aria-labelledby="t-clientes">
-    <div class="encabezado-seccion"><span class="num">05</span><h2 id="t-clientes">Clientes</h2><p class="lado">Año de referencia: <b id="anio">2026</b></p></div>
-    <ul class="clientes" id="lista-clientes"></ul>
-
-    <details class="plegable">
-      <summary>Registrar un cliente</summary>
-      <form id="f-cliente" class="formulario" novalidate>
-        <label>Nombre <input name="nombre" maxlength="40" autocomplete="off" placeholder="Marta"></label>
-        <label>Correo <input name="correo" maxlength="60" autocomplete="off" placeholder="marta@mail.com"></label>
-        <label>Número de licencia <input name="licencia" maxlength="15" autocomplete="off" placeholder="L-3003"></label>
-        <label>Año de vencimiento <input name="anio" type="number" inputmode="numeric" min="2000" max="2099" placeholder="2029"></label>
-        <button class="boton" type="submit">Registrar</button>
+  <section class="bloque" id="rentar" aria-labelledby="t-rentar">
+    <header class="etiqueta"><span class="num">03</span><h2 id="t-rentar">Rentar</h2><p>Intenta rentar algo ocupado, o con Luis, que tiene la licencia vencida.</p></header>
+    <div class="contenido">
+      <form id="f-renta" class="formulario renta" novalidate>
+        <label>Cliente <select name="correo" id="r-cliente"></select></label>
+        <label>Vehículo <select name="placa" id="r-vehiculo"></select></label>
+        <label>Días <input name="dias" type="number" inputmode="numeric" min="1" max="60" value="3"></label>
+        <p class="total-previo" id="r-previo" aria-live="polite"></p>
+        <button class="boton" type="submit">Rentar</button>
       </form>
-    </details>
-  </section>
-
-  <!-- CONSOLA -->
-  <section id="consola" aria-labelledby="t-consola">
-    <div class="encabezado-seccion"><span class="num">06</span><h2 id="t-consola">Consola</h2><p class="lado">Así lo vería el programa original</p></div>
-    <div class="terminal">
-      <div class="terminal-barra"><i></i><i></i><i></i><span>java renta.app.Main</span><button type="button" class="limpiar" id="b-limpiar">Limpiar</button></div>
-      <ol class="terminal-cuerpo" id="salida" aria-live="polite" tabindex="0" aria-label="Salida de la consola"></ol>
     </div>
   </section>
 
-  <section class="sobre" aria-labelledby="t-sobre">
-    <div class="encabezado-seccion"><span class="num">07</span><h2 id="t-sobre">Cómo está hecho</h2></div>
-    <div class="columnas">
-      <p>RutaFácil nació como sistema en <b>Java</b> para la materia de Paradigmas de Programación (UPIIT, IPN), a partir de un esqueleto del profesor. Yo implementé las clases: un <b>Vehículo</b> abstracto del que heredan <b>Auto</b> y <b>Camioneta</b>, cada uno con su propia forma de cobrar, más <b>Cliente</b>, <b>Licencia</b>, <b>Renta</b> y la <b>Agencia</b> que lo coordina todo.</p>
-      <p>Esta página usa la <b>misma lógica</b>, pasada a JavaScript: mismas reglas, mismo orden de validaciones y mismos mensajes. El botón “Ver una corrida completa” da exactamente la misma salida que el programa en Java. Los datos solo viven en tu navegador y se borran al recargar.</p>
+  <section class="bloque" id="rentas" aria-labelledby="t-rentas">
+    <header class="etiqueta"><span class="num">04</span><h2 id="t-rentas">Rentas</h2></header>
+    <div class="contenido">
+      <div class="tabla-envoltura">
+        <table class="tabla">
+          <caption class="oculto">Historial de rentas</caption>
+          <thead><tr><th scope="col">Folio</th><th scope="col">Cliente</th><th scope="col">Vehículo</th><th scope="col">Días</th><th scope="col">Total</th><th scope="col">Estado</th><th scope="col"><span class="oculto">Acción</span></th></tr></thead>
+          <tbody id="lista-rentas"></tbody>
+        </table>
+      </div>
+      <p class="vacio" id="rentas-vacio">Aún no hay rentas.</p>
     </div>
-    <ul class="chips"><li>Java</li><li>POO</li><li>Herencia y polimorfismo</li><li>JavaScript</li><li>Validaciones</li></ul>
+  </section>
+
+  <section class="bloque" id="clientes" aria-labelledby="t-clientes">
+    <header class="etiqueta"><span class="num">05</span><h2 id="t-clientes">Clientes</h2><p>Licencias vigentes al año <b id="anio">2026</b>.</p></header>
+    <div class="contenido">
+      <ul class="filas" id="lista-clientes"></ul>
+      <details class="plegable">
+        <summary>Registrar un cliente</summary>
+        <form id="f-cliente" class="formulario" novalidate>
+          <label>Nombre <input name="nombre" maxlength="40" autocomplete="off" placeholder="Marta"></label>
+          <label>Correo <input name="correo" maxlength="60" autocomplete="off" placeholder="marta@mail.com"></label>
+          <label>Licencia <input name="licencia" maxlength="15" autocomplete="off" placeholder="L-3003"></label>
+          <label>Vence en <input name="anio" type="number" inputmode="numeric" min="1990" max="2099" placeholder="2029"></label>
+          <button class="boton" type="submit">Registrar</button>
+        </form>
+      </details>
+    </div>
+  </section>
+
+  <section class="bloque" id="consola" aria-labelledby="t-consola">
+    <header class="etiqueta"><span class="num">06</span><h2 id="t-consola">Consola</h2><p>Lo que imprimiría el programa en Java.</p></header>
+    <div class="contenido">
+      <div class="terminal">
+        <div class="terminal-barra"><span>java renta.app.Main</span><button type="button" class="limpiar" id="b-limpiar">Limpiar</button></div>
+        <ol class="terminal-cuerpo" id="salida" aria-live="polite" tabindex="0" aria-label="Salida de la consola"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque sobre" aria-labelledby="t-sobre">
+    <header class="etiqueta"><span class="num">07</span><h2 id="t-sobre">Cómo está hecho</h2></header>
+    <div class="contenido columnas">
+      <p>RutaFácil empezó como sistema en Java para la materia de Paradigmas de Programación (UPIIT, IPN), sobre un esqueleto del profesor. Yo escribí las clases: un Vehículo abstracto del que heredan Auto y Camioneta, cada uno con su forma de cobrar, más Cliente, Licencia, Renta y la Agencia que coordina todo.</p>
+      <p>Esta página usa la misma lógica pasada a JavaScript: mismas reglas, mismo orden de validación y mismos mensajes. “Ver la corrida del programa” da la misma salida que el Java, línea por línea. Los datos viven solo en tu navegador y se borran al recargar.</p>
+      <p class="chips">Java · POO · Herencia y polimorfismo · JavaScript</p>
+    </div>
   </section>
 
 </main>
 
 <footer class="pie">
-  <p>¿Quieres un sistema así para tu negocio? <a href="https://wa.me/522285137685" rel="noopener noreferrer" target="_blank">Escríbeme por WhatsApp</a></p>
-  <p><a href="../">← Ver el catálogo de Diego Robles</a></p>
+  <p>¿Necesitas algo así para tu negocio? <a href="https://wa.me/522285137685" rel="noopener noreferrer" target="_blank">Escríbeme por WhatsApp</a></p>
+  <p><a href="../">Ver el catálogo de Diego Robles</a></p>
 </footer>
 </body>
 </html>
