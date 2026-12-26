@@ -7,6 +7,17 @@ const LIMITE = 40;   // evita que la página crezca sin fin
 
 let agencia;
 
+/* Validación de la página (además de la del modelo, que es idéntica a la de Java).
+   Topes razonables para que nadie meta datos absurdos aunque edite el HTML. */
+const TOPES = { dias: 60, tarifa: 100000, capacidad: 20000, nombre: 40, correo: 60, placa: 12, marca: 40, licencia: 15 };
+function exigir(cond, msg) { if (!cond) throw new RangeError(msg); }
+function enteroODefault(txt) {           // "" -> NaN, "2.5" -> marca error, "3" -> 3
+  const t = String(txt).trim();
+  if (t === "") return NaN;
+  return /^-?\d+$/.test(t) ? Number(t) : "no-entero";
+}
+function largoMax(texto, max, campo) { exigir(texto.length <= max, `${campo}: máximo ${max} caracteres`); }
+
 /* ---------- utilidades de DOM ---------- */
 function el(tag, props = {}, ...hijos) {
   const n = document.createElement(tag);
@@ -198,7 +209,7 @@ function cotizar() {
 }
 
 /* ---------- renta ---------- */
-function diasDe(valor) { return Number.parseInt(valor, 10); }
+function diasDe(valor) { const d = enteroODefault(valor); return d === "no-entero" ? NaN : d; }
 
 function previa() {
   const f = $("#f-renta");
@@ -230,9 +241,13 @@ function conectar() {
   fr.addEventListener("change", previa);
   fr.addEventListener("submit", (e) => {
     e.preventDefault();
-    const correo = fr.correo.value, placa = fr.placa.value, dias = diasDe(fr.dias.value);
-    operar(`agencia.rentar("${correo}", "${placa}", ${Number.isNaN(dias) ? "?" : dias})`,
-      () => agencia.rentar(correo, placa, Number.isNaN(dias) ? 0 : dias),
+    const correo = fr.correo.value, placa = fr.placa.value, crudo = enteroODefault(fr.dias.value);
+    operar(`agencia.rentar("${correo}", "${placa}", ${fr.dias.value.trim() || "?"})`,
+      () => {
+        exigir(crudo !== "no-entero", "Los días deben ser un número entero");
+        exigir(!(crudo > TOPES.dias), `Máximo ${TOPES.dias} días por renta`);
+        return agencia.rentar(correo, placa, Number.isNaN(crudo) ? 0 : crudo);
+      },
       (r) => {
         imprimir(String(r), "ok");
         avisar("ok", `Renta ${r.getFolio()} creada`, `${r.getCliente().getNombre()} se lleva ${r.getVehiculo().getMarca()} por ${dinero(r.getTotal())}.`);
@@ -259,6 +274,17 @@ function conectar() {
       ? `agencia.agregarVehiculo(new Auto("${placa}", "${marca}"${tarifaTxt ? ", " + tarifaTxt : ""}))`
       : `agencia.agregarVehiculo(new Camioneta("${placa}", "${marca}", ${tarifaTxt || "?"}, ${fv.capacidad.value || "?"}))`;
     operar(llamada, () => {
+      largoMax(placa, TOPES.placa, "Placa");
+      largoMax(marca, TOPES.marca, "Marca");
+      exigir(/^[A-Z0-9-]*$/.test(placa), "La placa solo puede tener letras, números y guiones");
+      if (tarifaTxt) {
+        exigir(Number.isFinite(tarifa) && Math.round(tarifa * 100) === tarifa * 100, "La tarifa admite máximo 2 decimales");
+        exigir(tarifa <= TOPES.tarifa, `La tarifa máxima es $${TOPES.tarifa.toLocaleString("es-MX")} por día`);
+      }
+      if (tipo === "Camioneta") {
+        exigir(Number.isInteger(cap) || !fv.capacidad.value, "La capacidad debe ser un número entero de kg");
+        exigir(!(cap > TOPES.capacidad), `La capacidad máxima es ${TOPES.capacidad.toLocaleString("es-MX")} kg`);
+      }
       const v = tipo === "Auto"
         ? (tarifaTxt ? new Auto(placa, marca, tarifa) : new Auto(placa, marca))
         : new Camioneta(placa, marca, tarifaTxt ? tarifa : NaN, cap);
@@ -278,8 +304,13 @@ function conectar() {
     const nombre = fc.nombre.value.trim();
     const correo = fc.correo.value.trim().toLowerCase();
     const lic = fc.licencia.value.trim().toUpperCase() || "L-0000";
-    const anio = Number.parseInt(fc.anio.value, 10) || Agencia.ANIO_ACTUAL;
-    operar(`agencia.registrarCliente(new Cliente("${nombre}", "${correo}", "${lic}", ${anio}))`, () => {
+    const anioCrudo = enteroODefault(fc.anio.value);
+    const anio = Number.isNaN(anioCrudo) ? Agencia.ANIO_ACTUAL : anioCrudo;
+    operar(`agencia.registrarCliente(new Cliente("${nombre.slice(0, 40)}", "${correo.slice(0, 60)}", "${lic.slice(0, 15)}", ${fc.anio.value.trim() || anio}))`, () => {
+      largoMax(nombre, TOPES.nombre, "Nombre");
+      largoMax(correo, TOPES.correo, "Correo");
+      largoMax(lic, TOPES.licencia, "Licencia");
+      exigir(Number.isInteger(anio) && anio >= 1990 && anio <= 2099, "El año de vencimiento debe estar entre 1990 y 2099");
       const c = new Cliente(nombre, correo, lic, anio);
       agencia.registrarCliente(c);
       return c;
